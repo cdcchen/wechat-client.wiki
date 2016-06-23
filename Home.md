@@ -17,8 +17,17 @@ composer require cdcchen/wechat-client:^2.0.0
 获取access token
 
 ```php
-use cdcchen\wechat\qy\TokenClient;
-$token = TokenClient::getDefaultToken($corpId, $secret);
+try {
+    use cdcchen\wechat\qy\TokenClient;
+    $token = TokenClient::getDefaultToken($corpId, $secret);
+} catch (RequestException $e) {
+    // 所有请求返回的http status 值等于200的都会抛出此异常
+} catch (ResponseException $e) {
+    // 所有返回错误信息的请求都会抛出此异常
+}
+catch (\Exception $e) {
+    // 未知异常
+}
 ```
 
 返回的`$token`是一个数组：
@@ -42,9 +51,18 @@ use cdcchen\wechat\qy\DefaultClient;
 $accessToken = 'xxxxxx';
 $client = new DefaultClient($accessToken);
 $request = (new UserInfoRequest())->setUserId('user_id');
-$data = $client->sendRequest($request, function (HttpResponse $response) {
-    return $response->getData();
-});
+try {
+    $data = $client->sendRequest($request, function (HttpResponse $response) {
+        return $response->getData();
+    });
+} catch (RequestException $e) {
+    // 所有请求返回的http status 值等于200的都会抛出此异常
+} catch (ResponseException $e) {
+    // 所有返回错误信息的请求都会抛出此异常
+}
+catch (\Exception $e) {
+    // 未知异常
+}
 ```
 
 其它request使用方法相同。
@@ -59,7 +77,16 @@ $data = $client->sendRequest($request, function (HttpResponse $response) {
 use cdcchen\wechat\qy\UserClient;
 
 $client = new UserClient($accessToken);
-$data = $client->getInfo('user_id');
+try {
+    $data = $client->getInfo('user_id');
+} catch (RequestException $e) {
+    // 所有请求返回的http status 值等于200的都会抛出此异常
+} catch (ResponseException $e) {
+    // 所有返回错误信息的请求都会抛出此异常
+}
+catch (\Exception $e) {
+    // 未知异常
+}
 ```
 
 
