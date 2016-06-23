@@ -1,5 +1,9 @@
 # wechat-client 使用文档
 
+[1.x 使用文档](./1.x 使用文档)
+
+#
+
 ### 第一步
 
 获取access token
