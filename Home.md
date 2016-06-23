@@ -1,15 +1,22 @@
 # wechat-client 使用文档
 
-[1.x 使用文档](./1.x 使用文档)
+## [1.x 使用文档](./1.x 使用文档)
 
-#
+## 2.x 安装使用
+
+使用composer安装
+
+```
+composer require cdcchen/wechat-client:^2.0.0
+```
 
 ### 第一步
 
 获取access token
 
 ```
-$token = \cdcchen\wechat\qy\AccessToken::fetch($corp_id, $corp_secret);
+use cdcchen\wechat\qy\TokenClient;
+$token = TokenClient::getDefaultToken($corpId, $secret);
 ```
 
 返回的`$token`是一个数组：
@@ -24,9 +31,16 @@ $token = [
 ### 第二步
 
 ```
+use cdcchen\net\curl\HttpResponse;
+use cdcchen\wechat\qy\contact\UserInfoRequest;
+use cdcchen\wechat\qy\DefaultClient;
+
 $accessToken = 'xxxxxx';
-$client = new \cdcchen\wechat\qy\ServerClient($accessToken);
-$data = $client->getCallbackIP();
+$client = new DefaultClient($accessToken);
+$request = (new UserInfoRequest())->setUserId('user_id');
+$data = $client->sendRequest($request, function (HttpResponse $response) {
+    return $response->getData();
+});
 ```
 
-其它client使用方法相同。
+其它request使用方法相同。
