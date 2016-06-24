@@ -68,7 +68,7 @@ catch (\Exception $e) {
 其它request使用方法相同。
 
 
-## 内建快捷Client使用方法
+## SDK封装的便捷Client使用方法
 
 以获取一个用户的信息为例：
 
@@ -90,7 +90,7 @@ catch (\Exception $e) {
 ```
 
 
-## 所有接口对应的`Request`和`Client`列表
+## 所有主动调用接口对应的`Request`和`Client`列表
 
 - [[身份验证接口]]
 - [[应用管理接口]]
@@ -105,3 +105,23 @@ catch (\Exception $e) {
 - [[套件管理接口]]
 - [[摇一摇周边接口]]
 - [[获取微信服务器的ip段接口]]
+
+
+## 被动接口文档
+
+暂无
+
+
+## 二次开发
+
+#### 基础Client列表
+
+- `cdcchen\wechat\qy\BaseClient` 所有Client的父类
+- `cdcchen\wechat\qy\DefaultClient` 继承自BaseClient，主动消息接口的Client类，具体业务的Client都是继承自此类。
+- `cdcchen\wechat\qy\suite\ServiceClient` 继承自BaseClient，套件相关主动接口的Client类。
+
+    > 其它所有的Client均是具体的业务接口类，以后添加新功能可以自行进行扩展。
+
+#### 基础Request列表
+
+- `cdcchen\wechat\qy\BaseRequest` 所有Request的父类，具体业务的Request都是继承自此类。
